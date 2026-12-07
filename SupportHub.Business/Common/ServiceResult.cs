@@ -6,7 +6,8 @@ public enum ServiceErrorType
     Validation,   // bad input, show on the form
     NotFound,     // 404
     Forbidden,    // 403
-    Conflict      // valid request, but not allowed in the current state (e.g. invalid status transition)
+    Conflict,     // valid request, but not allowed in the current state (e.g. invalid status transition)
+    Unauthorized  // 401: wrong credentials or locked account (API login)
 }
 
 public class ServiceResult

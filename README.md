@@ -46,3 +46,17 @@ On startup the app applies pending migrations and seeds: the 4 roles, 6 categori
 - **Enums** live in `SupportHub.Shared` (so DTOs can use them); stored as text in the database.
 - **Seeding** runs in a hosted service (not `Program.cs`) so `dotnet ef` does not trigger it.
 - **Bootstrap / jQuery** load from CDN.
+
+## REST API (`SupportHub.Api`)
+
+A JWT-secured Web API over the same Business and Data layers and the same database. Run the website once first so the database is migrated and seeded.
+
+```bash
+cd SupportHub.Api
+dotnet user-secrets set "Jwt:Key" "<at least 32 random characters>"
+dotnet run
+```
+
+Open `/swagger` to try it. Call `POST /api/auth/login` with an email and password, then send the returned token as `Authorization: Bearer <token>`. Wrong credentials return `401`.
+
+Endpoints: `api/auth` (login, me), `api/tickets` (list, details, create, edit, assign, start, resolve, close, delete), `api/categories`, `api/tickets/{id}/comments` and `api/comments/{id}`, `api/admin` (users, agents), `api/superadmin` (admins).

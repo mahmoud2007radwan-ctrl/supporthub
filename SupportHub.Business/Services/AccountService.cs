@@ -3,6 +3,7 @@ using SupportHub.Business.Common;
 using SupportHub.Business.Interfaces;
 using SupportHub.Data.Entities;
 using SupportHub.Shared.Constants;
+using SupportHub.Shared.DTOs;
 
 namespace SupportHub.Business.Services;
 
@@ -41,4 +42,32 @@ public class AccountService : IAccountService
     }
 
     public async Task LogoutAsync() => await _signInManager.SignOutAsync();
+
+    public async Task<ServiceResult<AuthenticatedUserDto>> ValidateCredentialsAsync(string email, string password)
+    {
+        const string invalid = "Invalid email or password.";
+
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrEmpty(password))
+            return ServiceResult<AuthenticatedUserDto>.Fail(ServiceErrorType.Unauthorized, invalid);
+
+        var user = await _userManager.FindByEmailAsync(email.Trim());
+        if (user is null)
+            return ServiceResult<AuthenticatedUserDto>.Fail(ServiceErrorType.Unauthorized, invalid);
+
+        // Same lockout rules as the website, but no authentication cookie is issued.
+        var result = await _signInManager.CheckPasswordSignInAsync(user, password, lockoutOnFailure: true);
+
+        if (result.IsLockedOut)
+            return ServiceResult<AuthenticatedUserDto>.Fail(ServiceErrorType.Unauthorized,
+                "Too many failed attempts. The account is locked for a few minutes.");
+
+        if (!result.Succeeded)
+            return ServiceResult<AuthenticatedUserDto>.Fail(ServiceErrorType.Unauthorized, invalid);
+
+        var roles = await _userManager.GetRolesAsync(user);
+        var role = Roles.All.FirstOrDefault(roles.Contains) ?? string.Empty;
+
+        return ServiceResult<AuthenticatedUserDto>.Ok(
+            new AuthenticatedUserDto(user.Id, user.Email ?? email.Trim(), user.FullName, role));
+    }
 }
