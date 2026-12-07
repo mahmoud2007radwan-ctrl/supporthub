@@ -1,0 +1,14 @@
+@model AdminCreateModel
+@{
+    ViewData["Title"] = "Create Admin";
+    ViewData["FormAction"] = "CreateAdmin";
+}
+
+<div class="form-page">
+    <h1 class="h3 mb-4">Create Admin</h1>
+    <div class="card"><div class="card-body p-4">
+        <partial name="_AccountForm" model="Model" />
+    </div></div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

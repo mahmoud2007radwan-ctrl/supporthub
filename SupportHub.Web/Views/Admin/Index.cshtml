@@ -1,0 +1,32 @@
+@model AdminDashboardDto
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="h3 mb-1">Admin Dashboard</h1>
+        <p class="text-muted mb-0">Overview of tickets and accounts.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" asp-action="CreateUser">New user</a>
+        <a class="btn btn-outline-secondary" asp-action="CreateAgent">New agent</a>
+        <a class="btn btn-primary" asp-controller="Ticket" asp-action="Index">All tickets</a>
+    </div>
+</div>
+
+<h2 class="h6 text-uppercase text-muted mb-3">Tickets</h2>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-2"><div class="card stat-card"><div class="stat-value">@Model.TotalTickets</div><div class="stat-label">Total</div></div></div>
+    <div class="col-6 col-lg-2"><a class="text-decoration-none" asp-controller="Ticket" asp-action="Index" asp-route-status="Open"><div class="card stat-card"><div class="stat-value">@Model.OpenTickets</div><div class="stat-label">Open</div></div></a></div>
+    <div class="col-6 col-lg-2"><a class="text-decoration-none" asp-controller="Ticket" asp-action="Index" asp-route-status="Assigned"><div class="card stat-card"><div class="stat-value">@Model.AssignedTickets</div><div class="stat-label">Assigned</div></div></a></div>
+    <div class="col-6 col-lg-2"><a class="text-decoration-none" asp-controller="Ticket" asp-action="Index" asp-route-status="InProgress"><div class="card stat-card"><div class="stat-value">@Model.InProgressTickets</div><div class="stat-label">In Progress</div></div></a></div>
+    <div class="col-6 col-lg-2"><a class="text-decoration-none" asp-controller="Ticket" asp-action="Index" asp-route-status="Resolved"><div class="card stat-card"><div class="stat-value">@Model.ResolvedTickets</div><div class="stat-label">Resolved</div></div></a></div>
+    <div class="col-6 col-lg-2"><a class="text-decoration-none" asp-controller="Ticket" asp-action="Index" asp-route-status="Closed"><div class="card stat-card"><div class="stat-value">@Model.ClosedTickets</div><div class="stat-label">Closed</div></div></a></div>
+</div>
+
+<h2 class="h6 text-uppercase text-muted mb-3">Accounts</h2>
+<div class="row g-3">
+    <div class="col-6 col-lg-3"><a class="text-decoration-none" asp-action="Users"><div class="card stat-card"><div class="stat-value">@Model.UserCount</div><div class="stat-label">Users</div></div></a></div>
+    <div class="col-6 col-lg-3"><a class="text-decoration-none" asp-action="Agents"><div class="card stat-card"><div class="stat-value">@Model.AgentCount</div><div class="stat-label">Support agents</div></div></a></div>
+</div>

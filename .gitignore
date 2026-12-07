@@ -1,0 +1,26 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# --- added for GitHub upload ---
+node_modules/
+dist/
+build/
+.next/
+out/
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.user
+*.suo
+.env
+.env.local
+!**/wwwroot/lib/**/dist/

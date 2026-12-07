@@ -1,0 +1,16 @@
+@model Ticket
+@{
+    ViewData["Title"] = "Delete Ticket";
+}
+
+<div class="form-page">
+    <h1 class="h3 mb-4">Delete ticket</h1>
+    <div class="card border-danger"><div class="card-body p-4">
+        <p>Are you sure you want to delete <strong>@Model.Title</strong>?</p>
+        <p class="text-muted small">This also deletes all of its comments and cannot be undone.</p>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+            <a class="btn btn-link" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+        </form>
+    </div></div>
+</div>
