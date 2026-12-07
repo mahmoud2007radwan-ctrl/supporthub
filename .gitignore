@@ -24,3 +24,7 @@ __pycache__/
 .env
 .env.local
 !**/wwwroot/lib/**/dist/
+
+# old copies kept locally only
+/API/
+/SupportHub/
